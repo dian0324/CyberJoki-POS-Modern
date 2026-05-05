@@ -1,0 +1,40 @@
+@layer components {
+  .surface-card {
+    @apply rounded-xl bg-surface border border-border shadow-sm;
+  }
+
+  .surface-card-elevated {
+    @apply rounded-xl bg-surface border border-border shadow-md;
+  }
+
+  .focus-ring {
+    @apply outline-none ring-offset-2 ring-offset-bg focus-visible:ring-2 focus-visible:ring-ring;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--color-border)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgb(var(--color-border));
+    border-radius: 9999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .skeleton {
+    background-image: linear-gradient(
+      90deg,
+      rgb(var(--color-surface-2)) 0%,
+      rgb(var(--color-surface-3)) 40%,
+      rgb(var(--color-surface-2)) 80%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer rounded-md;
+  }
+}

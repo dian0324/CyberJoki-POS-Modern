@@ -1,0 +1,19 @@
+@layer base {
+  body {
+    background: rgb(var(--color-bg));
+    color: rgb(var(--color-text-primary));
+    min-height: 100dvh;
+  }
+
+  /* Disable browser default focus ring; we use .focus-ring instead. */
+  :focus {
+    outline: none;
+  }
+}
+
+@layer utilities {
+  .grid-cols-pos {
+    /* product grid for cashier screen — auto-fill responsive cards */
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}
