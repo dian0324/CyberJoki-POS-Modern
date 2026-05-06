@@ -61,12 +61,12 @@ export function useLoginViewModel() {
         password: form.password,
         remember: form.remember,
       })
-      auth.setSession(session.accessToken, session.user)
+      auth.setSession(session.accessToken, session.refreshToken, session.user)
       toast.success('Berhasil masuk', `Selamat datang, ${session.user.name}.`)
       await router.push({ name: 'dashboard' })
     } catch (err) {
       const message =
-        (err as { response?: { data?: { message?: string } } })?.response?.data?.message ??
+        (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail ??
         'Email atau password salah.'
       errors.general = message
       toast.danger('Login gagal', message)

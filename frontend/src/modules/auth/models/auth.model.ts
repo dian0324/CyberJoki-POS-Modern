@@ -4,12 +4,16 @@ export interface LoginPayload {
   remember: boolean
 }
 
+export interface AuthUser {
+  id: string
+  name: string
+  email: string
+  is_active: boolean
+  is_superuser: boolean
+}
+
 export interface AuthSession {
   accessToken: string
-  user: {
-    id: string
-    name: string
-    email: string
-    role: string
-  }
+  refreshToken: string
+  user: AuthUser
 }
