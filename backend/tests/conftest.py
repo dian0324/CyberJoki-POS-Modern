@@ -39,15 +39,9 @@ def db_session(db_engine) -> Iterator[Session]:
 
 
 @pytest.fixture()
-def client(db_engine) -> Iterator[TestClient]:
-    TestingSession = sessionmaker(bind=db_engine, autoflush=False, autocommit=False, future=True)
-
+def client(db_session) -> Iterator[TestClient]:
     def override_get_db() -> Iterator[Session]:
-        session = TestingSession()
-        try:
-            yield session
-        finally:
-            session.close()
+        yield db_session
 
     app = create_app()
     app.dependency_overrides[get_db] = override_get_db

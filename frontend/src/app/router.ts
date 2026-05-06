@@ -1,5 +1,7 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 
+import { useAuthStore } from '@/shared/stores/auth.store'
+
 const AppShellLayout = () => import('@/shared/layouts/AppShellLayout.vue')
 const AuthLayout = () => import('@/shared/layouts/AuthLayout.vue')
 
@@ -64,11 +66,23 @@ export const routes: RouteRecordRaw[] = [
       {
         path: 'products',
         name: 'products',
-        component: placeholder,
+        component: () => import('@/modules/products/views/ProductListView.vue'),
         meta: {
           menu: { icon: 'box', label: 'Produk', group: 'operasional', order: 10 },
           breadcrumb: 'Produk',
         },
+      },
+      {
+        path: 'products/create',
+        name: 'product-create',
+        component: () => import('@/modules/products/views/ProductFormView.vue'),
+        meta: { breadcrumb: 'Tambah Produk' },
+      },
+      {
+        path: 'products/:id/edit',
+        name: 'product-edit',
+        component: () => import('@/modules/products/views/ProductFormView.vue'),
+        meta: { breadcrumb: 'Edit Produk' },
       },
       {
         path: 'inventory',
@@ -231,6 +245,17 @@ export const router = createRouter({
   history: createWebHistory(),
   routes,
   scrollBehavior: () => ({ top: 0, behavior: 'smooth' }),
+})
+
+router.beforeEach((to) => {
+  const auth = useAuthStore()
+  const isPublic = to.meta.layout === 'auth' || to.name === 'not-found'
+  if (!isPublic && !auth.isAuthenticated) {
+    return { name: 'login', query: { redirect: to.fullPath } }
+  }
+  if (to.name === 'login' && auth.isAuthenticated) {
+    return { name: 'dashboard' }
+  }
 })
 
 router.afterEach((to) => {
